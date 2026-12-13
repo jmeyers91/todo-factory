@@ -1,8 +1,9 @@
 # todo-app
 
-A small command-line todo list (`todo add|done|rm|ls`) that stores its data in a local
-JSON file (`$TODO_FILE`, default `~/.todo.json`). It is a personal greenfield project and
-nobody depends on it yet. The data file is the one thing that must not be corrupted.
+A personal greenfield project; nobody depends on it yet. **What the app is has not been
+decided.** Only the toolchain exists. Do not infer the product (interface, data model,
+storage) from the repository name: that is a product decision for the human, and any work
+that would define it goes through `factory-spec`.
 
 ## Commands
 
@@ -12,28 +13,20 @@ pnpm run typecheck                 # tsc --noEmit
 pnpm run lint                      # eslint .
 pnpm test                          # vitest run
 pnpm run build                     # tsc -> dist/
-node dist/cli.js ls                # run the built CLI
 ./.claude/scripts/gates.sh fast    # types + lint
 ./.claude/scripts/gates.sh full    # + test + build (the factory's deterministic verdict)
-./.claude/scripts/gates.sh deep    # + pnpm audit + architecture rules
+./.claude/scripts/gates.sh deep    # + pnpm audit + architecture
 ```
 
 ## Conventions
 
 - TypeScript strict mode, ESM with `NodeNext` resolution. Relative imports use the `.js`
   suffix.
-- `src/todo/` holds pure domain logic. Functions take the current list (and a `Date` when
-  they need the time) and return a new list. They do no I/O and never import storage or
-  the CLI.
-- `src/storage/` is the only code that touches the filesystem. It owns the versioned JSON
-  format (`STORE_VERSION`). Changing the format means bumping the version and handling
-  old files. It is a load-bearing path.
-- `src/cli.ts` stays thin: parse argv, load, call one domain function, save, and print.
-- Tests live in `test/*.test.ts` (vitest). Storage tests use a fresh temp dir and never
-  touch `~/.todo.json`.
+- Source in `src/`, tests in `test/*.test.ts` (vitest).
+- `src/index.ts` and `test/index.test.ts` are placeholders that only keep the toolchain
+  running. Delete them when real code lands.
 - `typescript` is pinned to `~6.0` because `typescript-eslint` 8 does not support
   TypeScript 7 yet. Bump them together.
-- The architecture rules in `gates.sh deep` enforce the storage/domain boundaries above.
 
 ---
 
