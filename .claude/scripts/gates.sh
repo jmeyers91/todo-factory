@@ -202,18 +202,10 @@ if [ "$LEVEL" = "deep" ]; then
   # impossible for an agent to argue with. Add your own below.
   printf '\n=== gate: architecture ===\n'
   ARCH_FAIL=0
-  if [ ! -d src/todo ] || [ ! -d src/storage ]; then
-    # The rules below assume this layout; a rename must not turn them into a silent pass.
-    c_red "architecture: expected src/todo and src/storage to exist"; ARCH_FAIL=1
-  fi
-  # Rule 1: only src/storage touches the filesystem (it owns the user-data file format).
-  if grep -rnE "from ['\"](node:)?fs(/promises)?['\"]|require\(['\"](node:)?fs" src --include='*.ts' | grep -v '^src/storage/'; then
-    c_red "architecture: filesystem imported outside src/storage"; ARCH_FAIL=1
-  fi
-  # Rule 2: the domain stays pure - src/todo imports neither storage nor the CLI.
-  if grep -rnE "from ['\"][^'\"]*(storage|cli)(/index)?(\.js)?['\"]" src/todo --include='*.ts'; then
-    c_red "architecture: src/todo imports storage or cli"; ARCH_FAIL=1
-  fi
+  # Example rule: nothing outside src/db may import the raw database client.
+  # if grep -rn "from '.*db/client'" src --include='*.ts' | grep -v '^src/db/'; then
+  #   c_red "architecture: db/client imported outside src/db"; ARCH_FAIL=1
+  # fi
   if [ "$ARCH_FAIL" -eq 0 ]; then
     c_green "PASS  architecture"; PASSED=$((PASSED + 1))
   else

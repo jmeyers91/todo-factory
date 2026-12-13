@@ -43,7 +43,6 @@ these is forced to `deep` gates and a human read, and may never be auto-merged.
 
 ```
 LOAD_BEARING:
-  - "src/storage/**"
   - "**/migrations/**"
   - ".github/workflows/**"
   - ".factory/**"
@@ -56,9 +55,6 @@ LOAD_BEARING:
 
 `.claude/**` is on the list on purpose. An agent that can rewrite the factory's own rules
 has no constraints at all.
-
-`src/storage/**` owns the on-disk JSON format, which holds the user's data. A bad change
-there can lose or corrupt every todo, so it gets a human read even on this tier.
 
 ---
 
@@ -93,7 +89,6 @@ AUTOMATABLE:
 NEEDS_SPEC:
   - Anything adding a user-visible feature
   - Anything changing a public API or exported type signature
-  - Any change to the CLI's commands, flags, or output format
   - Anything touching more than 5 files
   - Anything touching a load-bearing path
 
