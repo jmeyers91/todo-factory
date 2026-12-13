@@ -24,18 +24,18 @@ The corresponding live labels use the `factory:` prefix, for example
 
 ---
 
-## Example entry (delete this)
+## Snapshot: 2026-12-13T21:24:37Z
 
-## FQ-142: Expired tokens return 500 instead of 401
-- disposition: ready-to-implement
-- source: https://github.com/owner/repo/issues/142
-- last_triaged: 2026-08-16
-- repro: confirmed
-- files_expected: src/auth/verify.ts, src/auth/verify.test.ts
-- load_bearing: true
-- gate_level: deep
-- done_when: `verify.test.ts` has a case for an expired token asserting a 401 response, it fails on `main`, and it passes after the change
-- confidence: high
-- notes: `src/auth/**` is load-bearing, so this cannot be auto-implemented despite being simple. Route through factory-spec or implement with a forced human read.
+Written by triage run `2026-12-13T212437Z-triage-none`. At that time
+`jmeyers91/todo-factory` had **0 open issues**, so the queue was empty.
+
+| Disposition | Count |
+|---|---|
+| `ready-to-implement` | 0 |
+| `ready-to-spec` | 0 |
+| `needs-info` | 0 |
+| `wait-to-implement` | 0 |
+| `in-progress` | 0 |
+| `awaiting-review` | 0 |
 
 ---
